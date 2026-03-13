@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: priorityflow
+      POSTGRES_PASSWORD: priorityflow
+      POSTGRES_DB: priorityflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U priorityflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://priorityflow:priorityflow@db:5432/priorityflow
+      CONFIG_PATH: config/priority-config.yaml
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
