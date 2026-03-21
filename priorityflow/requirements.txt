@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy[asyncio]
+asyncpg
+pyyaml
+pydantic
+pytest
+httpx
+pytest-asyncio
